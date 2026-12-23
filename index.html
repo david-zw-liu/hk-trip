@@ -1,68 +1,77 @@
 <!doctype html>
-<html lang="zh-Hant">
+<html lang="zh-Hant-TW">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>香港 3 天 2 夜</title>
   <meta name="description" content="香港 3 天 2 夜行程（2027/01/22–01/24）">
   <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#192440">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="hero">
     <div class="wrap">
-      <p class="eyebrow" id="subtitle"></p>
-      <h1 id="title"></h1>
-      <p class="dates" id="dates"></p>
+      <div class="intro">
+        <p class="eyebrow"><img src="favicon.svg" width="22" height="22" alt=""><span id="subtitle"></span></p>
+        <h1 id="title"></h1>
+        <p class="dates" id="dates"></p>
+      </div>
       <dl class="overview" id="overview"></dl>
+      <button type="button" class="more" id="more" aria-expanded="false" aria-controls="overview">交通與天氣</button>
     </div>
   </header>
 
-  <nav class="tabs" aria-label="行程日">
-    <div class="wrap" id="tabs" role="tablist"></div>
+  <nav class="nav" aria-label="行程導覽">
+    <div class="wrap">
+      <div id="tabs" role="tablist" aria-label="行程日期"></div>
+      <button id="jump" type="button" aria-controls="shortcuts" aria-expanded="false">目錄</button>
+      <div id="shortcuts">
+        <a href="#meals">美食清單</a>
+        <a href="#packing">行前清單</a>
+        <a href="#advice">小提醒</a>
+        <a href="#resources">實用連結</a>
+      </div>
+    </div>
   </nav>
 
   <main class="wrap">
-    <section id="days" aria-live="polite"></section>
+    <noscript>請開啟 JavaScript 以查看行程。</noscript>
+    <section id="days" class="card" role="tabpanel" tabindex="0"></section>
 
-    <section class="card">
+    <section id="meals" class="card" tabindex="-1">
       <h2>美食清單</h2>
-      <p class="legend">
-        <span class="badge mic">米芝蓮</span> 依《香港澳門米芝蓮指南》・
-        <span class="badge bk-booked">已預約</span>
-        <span class="badge bk-bookable">可預訂</span>
-        
-        <span class="badge bk-walkin">現場排隊</span>
-      </p>
-      <div class="table-wrap">
-        <table id="food">
-          <thead><tr><th>類別</th><th>店名</th><th>地區</th><th>米芝蓮</th><th>訂位</th><th>安排</th></tr></thead>
-          <tbody></tbody>
-        </table>
-      </div>
+      <p class="hint">點店名開啟地圖。評鑑依《香港澳門米芝蓮指南》。</p>
+      <table id="food" aria-label="餐廳與用餐安排">
+        <thead><tr><th>店名</th><th>地區</th><th>類別</th><th>評鑑</th><th>訂位</th><th>安排</th></tr></thead>
+        <tbody></tbody>
+      </table>
     </section>
 
     <div class="grid">
-      <section class="card">
-        <h2>行前清單</h2>
+      <section class="card" id="packing" tabindex="-1">
+        <h2>行前清單 <span id="count"></span></h2>
         <ul class="checklist" id="checklist"></ul>
-        <p class="hint">勾選狀態只存在你自己的瀏覽器。</p>
+        <p class="hint" id="saved">勾選狀態只存於這個瀏覽器。</p>
       </section>
-      <section class="card">
+      <section class="card" id="advice" tabindex="-1">
         <h2>旅遊小提醒</h2>
         <dl class="tips" id="tips"></dl>
       </section>
     </div>
 
-    <section class="card">
+    <section class="card" id="resources" tabindex="-1">
       <h2>實用連結</h2>
       <ul class="links" id="links"></ul>
     </section>
   </main>
 
-  <footer class="wrap foot">資訊僅供參考，出發前請再次確認交通與景點最新資訊。</footer>
-
+  <footer class="wrap foot">
+    <p id="offline" role="status"></p>
+    <p>交通資料核對於 2026/12/23。出發前請再確認班表與營業時間。</p>
+    <a href="#title">回到頁首 ↑</a>
+  </footer>
   <script src="data.js"></script>
   <script src="app.js"></script>
 </body>
